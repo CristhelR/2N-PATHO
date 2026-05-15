@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pathophysiology Grade Portal</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: "Segoe UI", sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #6a11cb);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  .card{
+    width:380px;
+    padding:30px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+  }
+
+  .banner{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:2px;
+    padding:10px;
+    border-radius:12px;
+    background: rgba(255,255,255,0.2);
+    margin-bottom:20px;
+  }
+
+  h2{
+    margin:10px 0 20px;
+    font-weight:600;
+  }
+
+  input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    margin-bottom:15px;
+    font-size:15px;
+  }
+
+  button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#00c6ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  button:hover{
+    background:#0072ff;
+  }
+
+  .result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+  }
+
+  .error{
+    color:#ffb3b3;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="banner">PATHOPHYSIOLOGY</div>
+  <h2>Grade Search Portal</h2>
+
+  <input type="text" id="searchInput" placeholder="Enter your codename">
+  <button onclick="searchGrade()">Search</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const grades = {
+  "112805": "90",
+  "kyla": "91",
+  "Tuting": "87",
+  "GaryPaul": "91",
+  "Brie": "88",
+  "2628fRN!": "89",
+  "Dynamite": "92",
+  "Angina Pectoris": "92",
+  "INTRACRANIAL PRESSURE": "92",
+  "kelzz": "93",
+  "Cutie Patotie": "91",
+  "Airplane": "90",
+  "RbC!💙": "89",
+  "Zephaniah": "89",
+  "dada": "90",
+  "loveriel♡⁠♡": "87",
+  "Tottol-bakol": "91",
+  "strawberry": "89",
+  "Ms.Minchiningning**": "90",
+  "EYA": "89",
+  "mary grace piattos": "88",
+  "pink.xoxo": "91",
+  "lizzy": "92",
+  "Robin love Bato 🫪😁": "92",
+  "Codex08": "90",
+  "Prince": "88",
+  "Endocrine": "88",
+  "jungkook": "88",
+  "Carpe Diem": "89",
+  "Nicole C.": "90"
+};
+
+function searchGrade(){
+  const input = document.getElementById("searchInput").value.trim();
+  const result = document.getElementById("result");
+
+  if(grades[input] !== undefined){
+    result.textContent = "Your Grade: " + grades[input];
+    result.classList.remove("error");
+  } else {
+    result.textContent = "Codename not found.";
+    result.classList.add("error");
+  }
+}
+</script>
+
+</body>
+</html>
+```
+
